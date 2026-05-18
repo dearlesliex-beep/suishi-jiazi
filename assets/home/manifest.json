@@ -1,0 +1,85 @@
+{
+  "fileKey": "RerW11FfSdGHYZhxVU1RGO",
+  "frameId": "1:4",
+  "frame": {
+    "x": 40,
+    "y": 0,
+    "width": 393,
+    "height": 852
+  },
+  "layers": [
+    {
+      "id": "1:5",
+      "name": "group_ring_area",
+      "type": "GROUP",
+      "file": "assets/home/group_ring_area.svg",
+      "box": {
+        "x": -241.15,
+        "y": -5,
+        "width": 896.13,
+        "height": 861.67
+      }
+    },
+    {
+      "id": "1:62",
+      "name": "text_copyright",
+      "type": "BOOLEAN_OPERATION",
+      "file": "assets/home/text_copyright.svg",
+      "box": {
+        "x": 347,
+        "y": 740,
+        "width": 20.18,
+        "height": 75
+      }
+    },
+    {
+      "id": "1:84",
+      "name": " text_subtitle",
+      "type": "BOOLEAN_OPERATION",
+      "file": "assets/home/text_subtitle.svg",
+      "box": {
+        "x": 288,
+        "y": 242,
+        "width": 88,
+        "height": 82.66
+      }
+    },
+    {
+      "id": "1:89",
+      "name": "text_hint_main",
+      "type": "BOOLEAN_OPERATION",
+      "file": "assets/home/text_hint_main.svg",
+      "box": {
+        "x": 24.82,
+        "y": 663.69,
+        "width": 199.53,
+        "height": 80
+      }
+    },
+    {
+      "id": "1:100",
+      "name": "logo_60",
+      "type": "BOOLEAN_OPERATION",
+      "file": "assets/home/logo_60.svg",
+      "box": {
+        "x": 163,
+        "y": 782,
+        "width": 69.16,
+        "height": 32
+      }
+    },
+    {
+      "id": "1:109",
+      "name": "group_title",
+      "type": "GROUP",
+      "file": "assets/home/group_title.svg",
+      "box": {
+        "x": 129,
+        "y": 39,
+        "width": 135.07,
+        "height": 123
+      }
+    }
+  ],
+  "preview2x": "assets/home/_frame_01_home@2x.png"
+}
