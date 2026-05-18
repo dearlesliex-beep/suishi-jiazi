@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'AaGDMCK';
+  src: url('/fonts/Aa古典明朝楷.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'AlimamaDaoLiTi';
+  src: url('/fonts/AlimamaDaoLiTi.woff2') format('woff2'),
+       url('/fonts/AlimamaDaoLiTi.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'GilbertColor';
+  src: url('/fonts/GilbertColorBoldPreview5.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+}
+
+/* 横屏时自动旋转90度，强制竖屏显示 */
+@media screen and (orientation: landscape) {
+  body {
+    transform: rotate(90deg);
+    transform-origin: left top;
+    width: 100vh;
+    height: 100vw;
+    overflow: hidden;
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+}

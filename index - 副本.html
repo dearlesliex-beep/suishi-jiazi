@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=393, initial-scale=1.0, maximum-scale=1.0">
+  <title>岁时甲子 · 守护结果</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+
+    /* ── 393×852 phone frame ── */
+    .screen {
+      position: relative;
+      width: 393px;
+      height: 852px;
+      background: linear-gradient(180deg, #4d3723 0%, #2b1e13 45%, #111111 100%);
+      overflow: hidden;
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    }
+
+    /* ── Nav top ── */
+    .nav {
+      position: absolute;
+      left: 24px; top: 21px;
+      right: 24px; height: 22px;
+    }
+    .nav-home {
+      position: absolute;
+      left: 0; top: 0;
+      width: 22px; height: 22px;
+      cursor: pointer;
+    }
+    .nav-home img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-back {
+      position: absolute;
+      right: 0; top: 4px;
+      width: 17px; height: 13px;
+      cursor: pointer;
+    }
+    .nav-back img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      transform: scaleX(-1);
+    }
+
+    /* ── Card outer (brown, top-rounded) ── */
+    .card-outer {
+      position: absolute;
+      left: 66px; top: 131px;
+      width: 274px; height: 368px;
+      background: #726254;
+      border-radius: 15px 15px 0 0;
+    }
+
+    /* ── Card inner (golden gradient) ── */
+    .card-golden {
+      position: absolute;
+      left: 74px; top: 142px;
+      width: 260px; height: 350px;
+      border-radius: 10px;
+      background: radial-gradient(ellipse 80% 100% at 50% 48%,
+        #fffbf2 0%,
+        #f8e9d0 20%,
+        #f0d49e 48%,
+        #e8be72 74%,
+        #e3ac54 100%
+      );
+      overflow: hidden;
+    }
+
+    /* ── 庚午奔腾 title ── */
+    .card-title {
+      position: absolute;
+      left: 74px; top: 147px;
+      width: 260px;
+      text-align: center;
+      font-size: 48px;
+      color: #ffffff;
+      letter-spacing: 10px;
+      font-family: 'Noto Serif SC', 'SimSun', serif;
+      line-height: 1.36;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* ── Character image ── */
+    .god-img {
+      position: absolute;
+      left: 117px; top: 205px;
+      width: 182px; height: 287px;
+      object-fit: contain;
+      object-position: bottom center;
+      z-index: 6;
+    }
+
+    /* ── 宜 group ── */
+    .yi-group { position: absolute; left: 88px; top: 248px; z-index: 20; }
+    .yi-group .char-label {
+      position: absolute;
+      left: 3px; top: 0;
+      width: 31px;
+      text-align: center;
+      font-size: 32px;
+      color: #85523e;
+      font-family: serif;
+      line-height: 1.15;
+      z-index: 22;
+    }
+    .yi-group .circle-wrap {
+      position: absolute;
+      left: 0; top: 6px;
+      width: 37px; height: 37px;
+    }
+    .yi-group .circle-wrap img { width: 100%; height: 100%; }
+    .yi-group .sub-text {
+      position: absolute;
+      left: 3px; top: 49px;
+      font-size: 11px;
+      color: #85523e;
+      line-height: 1.4;
+      text-align: center;
+      width: 28px;
+    }
+
+    /* ── 忌 group ── */
+    .ji-group { position: absolute; left: 283px; top: 248px; z-index: 20; }
+    .ji-group .char-label {
+      position: absolute;
+      left: 3px; top: 0;
+      width: 31px;
+      text-align: center;
+      font-size: 32px;
+      color: #ffffff;
+      font-family: serif;
+      line-height: 1.15;
+      z-index: 22;
+    }
+    .ji-group .circle-wrap {
+      position: absolute;
+      left: 0; top: 4px;
+      width: 37px; height: 37px;
+    }
+    .ji-group .circle-wrap img { width: 100%; height: 100%; }
+    .ji-group .sub-text {
+      position: absolute;
+      left: 0; top: 47px;
+      font-size: 11px;
+      color: #ffffff;
+      line-height: 1.4;
+      text-align: center;
+      width: 31px;
+    }
+
+    /* ── Year / God-ID labels ── */
+    .year-label {
+      position: absolute;
+      top: 467px;
+      font-size: 12px;
+      color: #ffffff;
+      z-index: 10;
+      font-family: serif;
+    }
+
+    /* ── Biography strip (gray, left) ── */
+    .bio-strip {
+      position: absolute;
+      left: 66px; top: 498px;
+      width: 202px; height: 89px;
+      background: #bdbdbc;
+      border-radius: 0 0 0 10px;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .bio-strip .name-bg-brown {
+      position: absolute;
+      left: 10px; top: 8px;
+      width: 118px; height: 20px;
+      background: #85523e;
+      border-radius: 2px;
+    }
+    .bio-strip .name-bg-gold {
+      position: absolute;
+      left: 128px; top: 8px;
+      width: 55px; height: 20px;
+      background: #e3ad55;
+      border-radius: 2px;
+    }
+    .bio-strip .god-name {
+      position: absolute;
+      left: 12px; top: 9px;
+      width: 116px;
+      font-size: 15px;
+      color: #e3ad55;
+      text-align: center;
+      line-height: 1;
+    }
+    .bio-strip .najia {
+      position: absolute;
+      left: 131px; top: 10px;
+      width: 48px;
+      font-size: 13px;
+      color: #85523e;
+      text-align: center;
+      line-height: 1;
+    }
+    .bio-strip .bio-text {
+      position: absolute;
+      left: 12px; top: 35px;
+      width: 178px;
+      font-size: 10px;
+      color: #85523e;
+      line-height: 1.6;
+    }
+
+    /* ── God info strip (gold, right) ── */
+    .god-info-strip {
+      position: absolute;
+      left: 268px; top: 498px;
+      width: 73px; height: 89px;
+      background: #e3ad55;
+      border-radius: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .god-info-strip img { width: 52px; height: 52px; object-fit: contain; }
+
+    /* ── Buttons ── */
+    .btn-redraw {
+      position: absolute;
+      left: 72px; top: 637px;
+      width: 115px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-redraw .btn-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: fill;
+    }
+    .btn-redraw span {
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+      color: #987d67;
+    }
+
+    .btn-share {
+      position: absolute;
+      left: 211px; top: 637px;
+      width: 115px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-share .btn-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: fill;
+    }
+    .btn-share span {
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    /* ── 03_DrawCard 抽卡页 ── */
+    .screen-draw { background: #191816; }
+
+    .draw-btn-home {
+      position: absolute; left: 24px; top: 21px;
+      width: 22px; height: 22px;
+      cursor: pointer; z-index: 10;
+    }
+    .draw-btn-home img { width: 100%; height: 100%; }
+
+    .draw-btn-skip {
+      position: absolute; left: 353px; top: 26px;
+      width: 17px; height: 12px;
+      cursor: pointer; z-index: 10;
+    }
+    .draw-btn-skip img { width: 100%; height: 100%; object-fit: contain; }
+
+    .draw-arrow-up {
+      position: absolute;
+      left: 167px; top: 156px;
+      width: 57px; height: 121px;
+      pointer-events: none;
+      animation: bounce-up 1.5s ease-in-out infinite;
+    }
+    .draw-arrow-up img { width: 100%; height: 100%; object-fit: contain; }
+
+    @keyframes bounce-up {
+      0%, 100% { transform: translateY(0);    opacity: 1;   }
+      50%       { transform: translateY(-10px); opacity: 0.4; }
+    }
+
+    .draw-hint {
+      position: absolute;
+      left: 97px; top: 290px;
+      width: 199px; text-align: center; color: #fff;
+      pointer-events: none;
+    }
+    .draw-hint-main { display: block; font-size: 32px; line-height: 1; }
+    .draw-hint-sub  { display: block; font-size: 20px; line-height: 1; margin-top: 4px; }
+
+    .draw-card-frame {
+      position: absolute;
+      left: 70px; top: 378px;
+      width: 251px; height: 362px;
+      background: #726254; border-radius: 10px;
+      cursor: pointer; z-index: 3;
+    }
+
+    .draw-bg-card {
+      position: absolute;
+      left: 79px; top: 389px;
+      width: 235px; height: 341px;
+      border-radius: 10px; overflow: hidden;
+      background: #1a1915;
+      cursor: pointer; z-index: 4;
+    }
+
+    /* 纹理层（带 luminance mask） */
+    .draw-card-texture {
+      position: absolute;
+      top: -55px; left: -6px;
+      width: 247px; height: 441px;
+      -webkit-mask-image: url('http://localhost:3845/assets/e47f26ec1b030e6f092f02f1d7252fd624ff3729.svg');
+      mask-image: url('http://localhost:3845/assets/e47f26ec1b030e6f092f02f1d7252fd624ff3729.svg');
+      -webkit-mask-mode: luminance; mask-mode: luminance;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-position: 0.197px -37.557px; mask-position: 0.197px -37.557px;
+      -webkit-mask-size: 252.58px 442px; mask-size: 252.58px 442px;
+    }
+    .draw-card-texture img { width: 100%; height: 100%; }
+
+    /* 圆环 + 岁时甲子 logo */
+    .draw-card-logo {
+      position: absolute;
+      left: -64px; top: -11px;
+      width: 362px; height: 362px;
+      pointer-events: none;
+    }
+    .draw-card-logo img { width: 100%; height: 100%; }
+
+    .draw-footer {
+      position: absolute;
+      left: 50%; top: 756px;
+      transform: translateX(-50%);
+      font-size: 16px; color: #fff;
+      white-space: nowrap; pointer-events: none;
+    }
+
+    /* ── 02_YearSelect screen ── */
+    .screen-year { background: #f1f1f1; }
+
+    .year-logo {
+      position: absolute;
+      left: 24px; top: 26px;
+      width: 98px; height: 15px;
+    }
+    .year-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+    .year-hint {
+      position: absolute;
+      left: 18px; top: 47px;
+      font-size: 9px;
+      color: #9e9e9e;
+      white-space: nowrap;
+    }
+
+    .year-arrow {
+      position: absolute;
+      left: 355px; top: 27px;
+      width: 17px; height: 12px;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .year-arrow img { width: 100%; height: 100%; object-fit: contain; }
+
+    .year-dial-outer {
+      position: absolute;
+      left: -442px; top: 138px;
+      width: 642px; height: 639px;
+      pointer-events: none;
+    }
+    .year-dial-outer img { width: 100%; height: 100%; }
+
+    .year-dial-inner {
+      position: absolute;
+      left: -328px; top: 252px;
+      width: 414px; height: 411px;
+      pointer-events: none;
+    }
+    .year-dial-inner img { width: 100%; height: 100%; }
+
+    /* 上一年 */
+    .year-prev-icon {
+      position: absolute;
+      left: 68px; top: 296px;
+      width: 64px; height: 37px;
+      cursor: pointer; z-index: 5;
+    }
+    .year-prev-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+    .year-prev-wrap {
+      position: absolute;
+      left: 181px; top: 249px;
+      width: 91px; height: 71px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 5;
+    }
+    .year-prev-num {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-weight: bold; font-size: 40px;
+      color: #d5d5d5;
+      transform: rotate(-20.08deg);
+      white-space: nowrap;
+    }
+
+    /* 当前年 */
+    .year-curr-icon {
+      position: absolute;
+      left: 110px; top: 429px;
+      width: 56px; height: 47px; z-index: 5;
+    }
+    .year-curr-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+    .year-curr-num {
+      position: absolute;
+      left: 216px; top: 425px;
+      font-family: 'Times New Roman', Georgia, serif;
+      font-weight: bold; font-size: 48px;
+      color: #000; white-space: nowrap; line-height: 1;
+      z-index: 5;
+    }
+
+    .year-ganzhi-block {
+      position: absolute;
+      left: 317px; top: 435px;
+      font-size: 16px; line-height: 1.3; z-index: 5;
+    }
+    .year-gz { color: #5f5f5f; display: block; }
+    .year-ny { color: #b8b8b8; display: block; }
+
+    /* 开启守护按钮 */
+    .year-btn {
+      position: absolute;
+      left: 216px; top: 483px;
+      width: 96px; height: 35px;
+      border: 1px solid #000; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px; color: #000; z-index: 5;
+    }
+
+    /* 下一年 */
+    .year-next-icon {
+      position: absolute;
+      left: 59px; top: 591px;
+      width: 73px; height: 35px;
+      cursor: pointer; z-index: 5;
+    }
+    .year-next-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+    .year-next-wrap {
+      position: absolute;
+      left: 174px; top: 602px;
+      width: 90px; height: 68px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 5;
+    }
+    .year-next-num {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-weight: bold; font-size: 40px;
+      color: #d5d5d5;
+      transform: rotate(17.32deg);
+      white-space: nowrap;
+    }
+
+    /* 底部装饰 */
+    .year-deco {
+      position: absolute;
+      left: 226px; top: 821px;
+      width: 154px; height: 21px;
+      pointer-events: none;
+    }
+    .year-deco img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* ── 01_Home screen ── */
+    .screen-home { background: #111111; }
+
+    .home-title {
+      position: absolute;
+      left: 129px; top: 39px;
+      width: 135px; height: 101px;
+    }
+    .home-title img { width: 100%; height: 100%; object-fit: contain; }
+
+    .home-subtitle {
+      position: absolute;
+      left: 132px; top: 147px;
+      font-size: 12px;
+      color: #fff;
+      letter-spacing: 3.6px;
+      white-space: nowrap;
+    }
+
+    .home-ring {
+      position: absolute;
+      left: -241px; top: -5px;
+      width: 896px; height: 862px;
+      pointer-events: none;
+    }
+    .home-ring img { width: 100%; height: 100%; }
+
+    /* 圆环点击区域：圆形透明层覆盖环圈 */
+    .home-ring-click {
+      position: absolute;
+      left: 207px; top: 426px;
+      transform: translate(-50%, -50%);
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 9;
+    }
+
+    .home-label { position: absolute; z-index: 10; }
+    .home-label img { width: 100%; height: 100%; object-fit: contain; }
+
+    .label-metal { left: 108px; top: 182px; width: 186px; height: 33px; }
+    .label-earth { left: 26px;  top: 367px; width: 47px;  height: 157px; }
+    .label-water { left: 324px; top: 371px; width: 43px;  height: 154px; }
+    .label-fire  { left: 7px;   top: 574px; width: 143px; height: 106px; }
+    .label-wood  { left: 255px; top: 572px; width: 122px; height: 105px; }
+
+    .home-hint {
+      position: absolute;
+      left: 25px; top: 664px;
+      width: 200px; height: 80px;
+      transform: rotate(-1.94deg);
+      z-index: 6;
+    }
+    .home-hint img { width: 100%; height: 100%; object-fit: contain; }
+
+    .home-copyright {
+      position: absolute;
+      left: 347px; top: 740px;
+      width: 21px; height: 75px;
+      z-index: 10;
+    }
+    .home-copyright img { width: 100%; height: 100%; object-fit: contain; }
+
+    .home-logo60 {
+      position: absolute;
+      left: 163px; top: 782px;
+      width: 69px; height: 32px;
+      z-index: 10;
+    }
+    .home-logo60 img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* ── 首页圆环动画 ── */
+    @keyframes ring-cw {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes ring-ccw {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+    /* 三组 transform-origin 均指向环心 (437.654, 431.5) in SVG viewBox 坐标 */
+    .ring-outer, .ring-mid, .ring-inner {
+      transform-box: view-box;
+      transform-origin: 437.654px 431.5px;
+    }
+    .ring-outer { animation: ring-cw  60s  linear infinite; }   /* 外圈 顺时针 60s */
+    .ring-mid   { animation: ring-ccw 90s  linear infinite; }   /* 中圈 逆时针 90s */
+    .ring-inner { animation: ring-cw  120s linear infinite; }   /* 内圈 顺时针 120s */
+
+    /* 五行标签呼吸闪烁，各错开 0.5s */
+    @keyframes label-breathe {
+      0%, 100% { opacity: 0.65; transform: scale(0.97); }
+      50%       { opacity: 1;   transform: scale(1.04); }
+    }
+    .label-metal { animation: label-breathe 3.5s ease-in-out infinite 0s; }
+    .label-earth { animation: label-breathe 3.5s ease-in-out infinite 0.5s; }
+    .label-water { animation: label-breathe 3.5s ease-in-out infinite 1.0s; }
+    .label-fire  { animation: label-breathe 3.5s ease-in-out infinite 1.5s; }
+    .label-wood  { animation: label-breathe 3.5s ease-in-out infinite 2.0s; }
+
+    /* ── 04_Result screen ── */
+    .screen-result {
+      background: linear-gradient(180deg, #4d3723 0%, #111111 100%);
+    }
+
+    .res-nav-home {
+      position: absolute; left: 24px; top: 21px;
+      width: 22px; height: 22px;
+      cursor: pointer; z-index: 10;
+    }
+    .res-nav-home img { width: 100%; height: 100%; }
+
+    .res-nav-back {
+      position: absolute; left: 353px; top: 26px;
+      width: 17px; height: 12px;
+      cursor: pointer; z-index: 10;
+    }
+    .res-nav-back img { width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1); }
+
+    /* 卡框（棕色外框，圆角上边） */
+    .res-card-outer {
+      position: absolute;
+      left: 66px; top: 131px;
+      width: 274px; height: 368px;
+      background: #726254;
+      border-radius: 15px 15px 0 0;
+      z-index: 2;
+    }
+
+    /* 金色渐变卡面 */
+    .res-card-inner {
+      position: absolute;
+      left: 74px; top: 142px;
+      width: 260px; height: 350px;
+      border-radius: 10px;
+      background: radial-gradient(ellipse 80% 120% at 50% 48%,
+        #ffffff 0%, #f8ead4 25%, #f1d6aa 50%, #eac17f 75%, #e3ac54 100%);
+      z-index: 3;
+    }
+
+    /* 庚午奔腾 标题 */
+    .res-title {
+      position: absolute;
+      left: 87px; top: 147px;
+      width: 234px;
+      text-align: center;
+      font-size: 48px; color: #fff;
+      letter-spacing: 11.52px;
+      font-family: 'Noto Serif SC', 'STSong', 'SimSun', serif;
+      line-height: 1.36;
+      z-index: 10; pointer-events: none;
+    }
+
+    /* 人物插画 */
+    .res-god {
+      position: absolute;
+      left: 117px; top: 205px;
+      width: 182px; height: 287px;
+      object-fit: contain; object-position: bottom center;
+      z-index: 6;
+    }
+
+    /* 宜 组 */
+    .res-yi-circle { position: absolute; left: 88px; top: 254px; width: 37px; height: 37px; z-index: 20; }
+    .res-yi-circle img { width: 100%; height: 100%; }
+    .res-yi-char {
+      position: absolute; left: 91px; top: 248px;
+      width: 31px; text-align: center;
+      font-size: 32px; color: #85523e;
+      font-family: 'Noto Serif SC', serif;
+      line-height: 1.21; z-index: 22; pointer-events: none;
+    }
+    .res-yi-text {
+      position: absolute; left: 91px; top: 297px;
+      width: 31px; font-size: 12px; color: #85523e;
+      line-height: 1.21; text-align: center; z-index: 22;
+    }
+
+    /* 忌 组 */
+    .res-ji-circle { position: absolute; left: 283px; top: 252px; width: 37px; height: 37px; z-index: 20; }
+    .res-ji-circle img { width: 100%; height: 100%; }
+    .res-ji-char {
+      position: absolute; left: 287px; top: 248px;
+      width: 31px; text-align: center;
+      font-size: 32px; color: #fff;
+      font-family: 'Noto Serif SC', serif;
+      line-height: 1.21; z-index: 22; pointer-events: none;
+    }
+    .res-ji-text {
+      position: absolute; left: 289px; top: 295px;
+      width: 31px; font-size: 12px; color: #fff;
+      line-height: 1.21; text-align: center; z-index: 22;
+    }
+
+    /* 年份 / 编号 */
+    .res-year-lbl { position: absolute; top: 467px; font-size: 12px; color: #fff; z-index: 10; }
+
+    /* 小装饰点 */
+    .res-dot { position: absolute; left: 48px; top: 540px; width: 11px; height: 12px; z-index: 10; }
+    .res-dot img { width: 100%; height: 100%; }
+
+    /* 传记区（灰色，左） */
+    .res-bio-bg   { position: absolute; left: 66px;  top: 498px; width: 202px; height: 89px; background: #bdbdbc; z-index: 10; }
+    .res-bio-bar-brown { position: absolute; left: 76px;  top: 505px; width: 118px; height: 20px; background: #85523e; z-index: 11; }
+    .res-bio-bar-gold  { position: absolute; left: 194px; top: 505px; width: 55px;  height: 20px; background: #e3ad55; z-index: 11; }
+    .res-bio-name  { position: absolute; left: 78px;  top: 507px; width: 116px; font-size: 16px; color: #e3ad55; text-align: center; line-height: 1; z-index: 12; }
+    .res-bio-nayin { position: absolute; left: 197px; top: 507px; width: 48px;  font-size: 14px; color: #85523e; text-align: center; line-height: 1; z-index: 12; }
+    .res-bio-text  { position: absolute; left: 78px;  top: 534px; width: 171px; font-size: 10px; color: #85523e; line-height: 1.21; z-index: 12; }
+
+    /* 神将信息区（金色，右） */
+    .res-info-bg { position: absolute; left: 268px; top: 498px; width: 73px; height: 89px; background: #e3ad55; z-index: 10; }
+    .res-info-zodiac { position: absolute; left: 276px; top: 510px; width: 50px; height: 43px; z-index: 12; }
+    .res-info-zodiac img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* 印章装饰 */
+    .res-seal-bar { position: absolute; left: 270px; top: 561px; width: 69px; height: 17px; z-index: 12; }
+    .res-seal-bar img { width: 100%; height: 100%; object-fit: contain; }
+    .res-seal-g1  { position: absolute; left: 301px; top: 564px; width: 7px; height: 11px; z-index: 13; }
+    .res-seal-g1 img { width: 100%; height: 100%; }
+    .res-seal-g2  { position: absolute; left: 301px; top: 571px; width: 7px; height:  4px; z-index: 13; }
+    .res-seal-g2 img { width: 100%; height: 100%; }
+    .res-seal-v2  { position: absolute; left: 290px; top: 567px; width: 8px; height:  5px; z-index: 13; }
+    .res-seal-v2 img { width: 100%; height: 100%; }
+    .res-seal-v3  { position: absolute; left: 313px; top: 567px; width: 7px; height:  5px; z-index: 13; }
+    .res-seal-v3 img { width: 100%; height: 100%; }
+
+    /* 长按提示 */
+    .res-save-hint {
+      position: absolute;
+      left: 50%; top: 617px; transform: translateX(-50%);
+      font-size: 12px; color: #9e9e9e;
+      white-space: nowrap; z-index: 10;
+    }
+
+    /* 底部按钮 */
+    .res-btn {
+      position: absolute;
+      height: 36px; cursor: pointer; z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .res-btn img.btn-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: fill;
+    }
+    .res-btn span { position: relative; z-index: 1; font-size: 20px; white-space: nowrap; line-height: 1; }
+    .res-btn-redraw { left: 72px;  top: 637px; width: 115px; }
+    .res-btn-share  { left: 211px; top: 637px; width: 115px; }
+    .res-btn-redraw span { color: #987d67; }
+    .res-btn-share  span { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- 01_Home 首页 -->
+  <div id="screen-home" class="screen screen-home">
+
+    <!-- 岁时甲子 标题 -->
+    <div class="home-title">
+      <img src="http://localhost:3845/assets/317da543b42a66f88e86163fbd42de7b86f517ad.svg" alt="岁时甲子">
+    </div>
+
+    <!-- 副标题 -->
+    <p class="home-subtitle">时间流转 皆为序章</p>
+
+    <!-- 圆环 SVG -->
+    <div class="home-ring">
+      <img src="http://localhost:3845/assets/c6bceb05ef66bf7f28488afe948de25c473967f0.svg" alt="圆环">
+    </div>
+
+    <!-- 圆环点击区域 → 选年页 -->
+    <div class="home-ring-click" onclick="showScreen('screen-year')"></div>
+
+    <!-- 五行标签 -->
+    <div class="home-label label-metal">
+      <img src="http://localhost:3845/assets/425f9cbd4099934a33fbd43a86f7125bf662a6b1.svg" alt="金 Metal">
+    </div>
+    <div class="home-label label-earth">
+      <img src="http://localhost:3845/assets/acf2d752f70370bffecfb8164c43f49bcf1fd503.svg" alt="土 Earth">
+    </div>
+    <div class="home-label label-water">
+      <img src="http://localhost:3845/assets/33e1315b6c038bd0ed966c72483a43f6e396d22a.svg" alt="水 Water">
+    </div>
+    <div class="home-label label-fire">
+      <img src="http://localhost:3845/assets/dbe8bff50bdb50ad9accc05e2ee519406431987a.svg" alt="火 Fire">
+    </div>
+    <div class="home-label label-wood">
+      <img src="http://localhost:3845/assets/b67a583b001b3bceba7e6fa9cab5337003a75f29.svg" alt="木 Wood">
+    </div>
+
+    <!-- 触碰提示文字 -->
+    <div class="home-hint">
+      <img src="http://localhost:3845/assets/19da95c06c10d2fa29b6cab34eb55bc884dc2a55.svg" alt="触碰年历 开启今日守护">
+    </div>
+
+    <!-- 版权 -->
+    <div class="home-copyright">
+      <img src="http://localhost:3845/assets/fecdf48cf5d3b62ec9817eb6092440d84f909a0e.svg" alt="Sexagenary Cycle">
+    </div>
+
+    <!-- 60 logo -->
+    <div class="home-logo60">
+      <img src="http://localhost:3845/assets/45be9bc19156a6d49904ad0c11b9836a5ae2fc7a.svg" alt="60">
+    </div>
+  </div>
+
+  <!-- 02_YearSelect 选年页 -->
+  <div id="screen-year" class="screen screen-year" style="display:none">
+
+    <!-- 拨盘 outer / inner（超出部分由 overflow:hidden 裁切） -->
+    <div class="year-dial-outer">
+      <img src="http://localhost:3845/assets/b8f2ee2a0f8cafac93072710f60ffa8b5b3b55b4.svg" alt="">
+    </div>
+    <div class="year-dial-inner">
+      <img src="http://localhost:3845/assets/9415ef526637083f7aca9ce278c26fb96517e9ae.svg" alt="">
+    </div>
+
+    <!-- 上一年（点击减年） -->
+    <div class="year-prev-icon" onclick="changeYear(-1)">
+      <img src="http://localhost:3845/assets/29d9315fbebf301a9afa9e89a4d4360e3ca3eeca.svg" alt="">
+    </div>
+    <div class="year-prev-wrap" onclick="changeYear(-1)">
+      <span class="year-prev-num" id="year-prev-num">2000</span>
+    </div>
+
+    <!-- 当前年：生肖 / 年份 / 干支纳音 -->
+    <div class="year-curr-icon">
+      <img src="http://localhost:3845/assets/366749e165bfcaf79f124ab0b03441c0c3ba7cb9.svg" alt="">
+    </div>
+    <div class="year-curr-num" id="year-curr-num">2001</div>
+    <div class="year-ganzhi-block">
+      <span class="year-gz" id="year-gz">辛巳</span>
+      <span class="year-ny" id="year-ny">白蜡金</span>
+    </div>
+
+    <!-- 开启守护 -->
+    <div class="year-btn" onclick="showScreen('screen-draw')">开启守护</div>
+
+    <!-- 下一年（点击加年） -->
+    <div class="year-next-icon" onclick="changeYear(1)">
+      <img src="http://localhost:3845/assets/5929a5b14fc0b1edafa418789da7bb6698cad7be.svg" alt="">
+    </div>
+    <div class="year-next-wrap" onclick="changeYear(1)">
+      <span class="year-next-num" id="year-next-num">2002</span>
+    </div>
+
+    <!-- 顶部导航 -->
+    <div class="year-logo">
+      <img src="http://localhost:3845/assets/6d480e9ab52efe349f81dec5d0d8ec7258924eb3.svg" alt="岁时甲子">
+    </div>
+    <p class="year-hint">【选择出生年份 开启专属守护】</p>
+    <div class="year-arrow" onclick="showScreen('screen-result')">
+      <img src="http://localhost:3845/assets/37fc1b710bd2d6d1dfc6260270ae83c70c021f87.svg" alt="→">
+    </div>
+
+    <!-- 底部装饰 -->
+    <div class="year-deco">
+      <img src="http://localhost:3845/assets/dcb7fc29d557c9ea7e95a7ba15daff01b68e2e11.svg" alt="">
+    </div>
+  </div>
+
+  <!-- 03_DrawCard 抽卡页 -->
+  <div id="screen-draw" class="screen screen-draw" style="display:none">
+
+    <!-- 顶部导航 -->
+    <div class="draw-btn-home" onclick="showScreen('screen-home')">
+      <img src="http://localhost:3845/assets/af28c509d35b73c8cf7cf4be61147a41759c170c.svg" alt="首页">
+    </div>
+    <div class="draw-btn-skip" onclick="showScreen('screen-result')">
+      <img src="http://localhost:3845/assets/2927d64fd0385f5ee00c03ad9f6802160be37c56.svg" alt="跳过">
+    </div>
+
+    <!-- 向上滑动提示（带弹跳动画） -->
+    <div class="draw-arrow-up">
+      <img src="http://localhost:3845/assets/82cc950b07a57d8b2d3cfcd2b64372b091442010.svg" alt="↑">
+    </div>
+    <div class="draw-hint">
+      <span class="draw-hint-main">向上滑动</span>
+      <span class="draw-hint-sub">抽取岁时指引</span>
+    </div>
+
+    <!-- 卡牌封面（点击 / 上滑 → 结果页） -->
+    <div class="draw-card-frame" onclick="showScreen('screen-result')"></div>
+    <div class="draw-bg-card" onclick="showScreen('screen-result')">
+      <div class="draw-card-texture">
+        <img src="http://localhost:3845/assets/563a1eb4d865f672dccc43845b525a532aab5be5.svg" alt="">
+      </div>
+      <div class="draw-card-logo">
+        <img src="http://localhost:3845/assets/05fe26493f8ba0a4ae091c6ee6307f433dd5e25f.svg" alt="">
+      </div>
+    </div>
+
+    <!-- 底部文字 -->
+    <p class="draw-footer">时间流转 皆为序章...</p>
+
+  </div>
+
+  <!-- 04_Result 守护结果页 -->
+  <div id="screen-result" class="screen screen-result" style="display:none">
+
+    <!-- 顶部导航 -->
+    <div class="res-nav-home" onclick="showScreen('screen-home')">
+      <img src="http://localhost:3845/assets/af28c509d35b73c8cf7cf4be61147a41759c170c.svg" alt="首页">
+    </div>
+    <div class="res-nav-back" onclick="showScreen('screen-draw')">
+      <img src="http://localhost:3845/assets/b3c56a48a33191b46ad9d7c1ec4c268cf2c4dd88.svg" alt="返回">
+    </div>
+
+    <!-- 卡框（棕色外框） -->
+    <div class="res-card-outer"></div>
+
+    <!-- 金色渐变卡面 -->
+    <div class="res-card-inner"></div>
+
+    <!-- 庚午奔腾 标题 -->
+    <div class="res-title">庚午奔腾</div>
+
+    <!-- 人物插画 -->
+    <img class="res-god" src="assets/gods/god_07.png" alt="守护神">
+
+    <!-- 宜 -->
+    <div class="res-yi-circle">
+      <img src="http://localhost:3845/assets/fe60d10318982aecb4cfafd2cf70a7bad9761418.svg" alt="">
+    </div>
+    <div class="res-yi-char">宜</div>
+    <div class="res-yi-text">破除<br>邪祟</div>
+
+    <!-- 忌 -->
+    <div class="res-ji-circle">
+      <img src="http://localhost:3845/assets/aceaf7f46ee417a017b98f049cf4e79e8277e776.svg" alt="">
+    </div>
+    <div class="res-ji-char">忌</div>
+    <div class="res-ji-text">引导<br>智慧</div>
+
+    <!-- 年份 / 编号 -->
+    <div class="res-year-lbl" style="left:83px">(2026)</div>
+    <div class="res-year-lbl" style="left:299px">(07)</div>
+
+    <!-- 小装饰点 -->
+    <div class="res-dot">
+      <img src="http://localhost:3845/assets/c0e0498202caf8047fded2be8866b7dd7138a4d6.svg" alt="">
+    </div>
+
+    <!-- 传记区（灰色背景） -->
+    <div class="res-bio-bg"></div>
+    <div class="res-bio-bar-brown"></div>
+    <div class="res-bio-bar-gold"></div>
+    <div class="res-bio-name">冯仲卿大将军</div>
+    <div class="res-bio-nayin">路旁土</div>
+    <p class="res-bio-text">金辨大将军，主掌庚午奔腾之力。性如烈马，行如疾风。守护者出生于火马之年，一生奔波而终成大器</p>
+
+    <!-- 神将信息区（金色，右） -->
+    <div class="res-info-bg"></div>
+    <div class="res-info-zodiac">
+      <img src="http://localhost:3845/assets/1f4a7d6392c7b8582ae7b93a6890a004819cb321.svg" alt="生肖">
+    </div>
+
+    <!-- 印章装饰（金色区底部） -->
+    <div class="res-seal-bar">
+      <img src="http://localhost:3845/assets/9fffa5a3cf6ce7f945edbcf15a44915a228c16c6.svg" alt="">
+    </div>
+    <div class="res-seal-g1">
+      <img src="http://localhost:3845/assets/0f842ff187c270b63dc0c964240e7342aef8f443.svg" alt="">
+    </div>
+    <div class="res-seal-g2">
+      <img src="http://localhost:3845/assets/db3969269a072ca2320d151b757f6cd0bae43168.svg" alt="">
+    </div>
+    <div class="res-seal-v2">
+      <img src="http://localhost:3845/assets/b2c75bf0fee20b67e9debb45665c09a88497b437.svg" alt="">
+    </div>
+    <div class="res-seal-v3">
+      <img src="http://localhost:3845/assets/b98dfab331abce65c4a60b1f8efd31057a85ffb1.svg" alt="">
+    </div>
+
+    <!-- 长按提示 -->
+    <p class="res-save-hint">长按卡片可保存到相册</p>
+
+    <!-- 按钮 -->
+    <div class="res-btn res-btn-redraw" onclick="showScreen('screen-year')">
+      <img class="btn-bg" src="http://localhost:3845/assets/10089fdb60b79b536801fc2238c241008beaf77d.svg" alt="">
+      <span>重新抽取</span>
+    </div>
+    <div class="res-btn res-btn-share" onclick="alert('分享守护')">
+      <img class="btn-bg" src="http://localhost:3845/assets/a6f54963455cd6a5d327d0f619f70c31660cdbdc.svg" alt="">
+      <span>分享守护</span>
+    </div>
+
+  </div>
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(function(s) { s.style.display = 'none'; });
+      var el = document.getElementById(id);
+      if (el) el.style.display = '';
+    }
+
+    /* ── 抽卡页：上滑手势 ── */
+    (function() {
+      var sy = 0;
+      document.addEventListener('touchstart', function(e) {
+        if (document.getElementById('screen-draw').style.display !== 'none')
+          sy = e.touches[0].clientY;
+      });
+      document.addEventListener('touchend', function(e) {
+        if (document.getElementById('screen-draw').style.display !== 'none' &&
+            e.changedTouches[0].clientY - sy < -50)
+          showScreen('screen-result');
+      });
+    })();
+
+    /* ── 年份选择器逻辑 ── */
+    var currentYear = 2001;
+    var TIANGAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    var DIZHI   = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    var NAYIN   = ['海中金','炉中火','大林木','路旁土','剑锋金','山头火',
+                   '涧下水','城头土','白蜡金','杨柳木','泉中水','屋上土',
+                   '霹雳火','松柏木','长流水','砂中金','山下火','平地木',
+                   '壁上土','金箔金','覆灯火','天河水','大驿土','钗钏金',
+                   '桑柘木','大溪水','沙中土','天上火','石榴木','大海水'];
+
+    function getGanzhi(year) {
+      var idx = ((year - 4) % 60 + 60) % 60;
+      return {
+        gz: TIANGAN[idx % 10] + DIZHI[idx % 12],
+        ny: NAYIN[Math.floor(idx / 2)]
+      };
+    }
+
+    function changeYear(delta) {
+      currentYear += delta;
+      var info = getGanzhi(currentYear);
+      document.getElementById('year-prev-num').textContent = currentYear - 1;
+      document.getElementById('year-curr-num').textContent = currentYear;
+      document.getElementById('year-next-num').textContent = currentYear + 1;
+      document.getElementById('year-gz').textContent = info.gz;
+      document.getElementById('year-ny').textContent = info.ny;
+    }
+  </script>
+</body>
+</html>

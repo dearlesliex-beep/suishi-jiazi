@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_figma_figma__get_design_context",
+      "mcp__plugin_figma_figma__get_screenshot",
+      "mcp__plugin_figma_figma__get_metadata",
+      "mcp__figma-desktop__get_design_context",
+      "mcp__figma-desktop__get_screenshot",
+      "Bash(curl -s \"http://localhost:3845/assets/c6bceb05ef66bf7f28488afe948de25c473967f0.svg\")",
+      "mcp__plugin_figma_figma__whoami",
+      "mcp__figma-desktop__get_metadata",
+      "Bash(copy *)"
+    ]
+  }
+}
